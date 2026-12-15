@@ -67,3 +67,13 @@ A small shopkeeper who may prefer a local language and a simple phone interface 
 
 Stage 1 (Understand) is documented. The requested commit could not be created because Git cannot write the repository index in this environment. Await the user's “next” before beginning Stage 2 (Plan).
 
+## Later resolution
+
+The repository was subsequently committed through the task-local Git directory workaround. Stage 1 research and artifacts were committed as `619a9a6` and published with the project planning files to the public repository. The early permission blocker above was resolved; it is retained as part of the chronological evidence.
+
+## Model and capability record
+
+- Model: GPT-6 (Codex session model).
+- Capabilities: brief interpretation, product framing, repository inspection, desk research, source synthesis, Markdown documentation.
+- Screenshot/log reference: no screenshots were captured. Research queries, cited sources, and output notes are in [`1-understand-research.md`](1-understand-research.md) and [`../docs/problem.md`](../docs/problem.md); early filesystem/Git diagnostics are represented in the chronological notes above.
+

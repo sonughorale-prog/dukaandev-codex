@@ -12,6 +12,7 @@ DukaanDev is a hackathon demo that converts a short Hindi, Marathi, or English r
 - `docs/` — problem research, PRD, architecture/data model, milestones, and setup/release guidance.
 - `evidence/` — stage-by-stage Codex evidence notes, including prompts, actions, outputs, test results, and corrections.
 - `.github/workflows/` — CI workflows.
+- `skills/add-template/` — reusable checklist for adding a bounded app template.
 - `work/` — local scratch/intermediate files only; do not treat it as application source.
 
 ## Coding standards
@@ -53,6 +54,9 @@ pnpm --filter @dukaandev/api seed
 ```
 
 The API test command reports V8 coverage. Web tests may be empty while UI tests are being added. The seed script inserts stable, synthetic demo customers and entries into the local database and is safe to rerun. The SQLite adapter and bundler require build scripts; approve only packages listed in `pnpm-workspace.yaml`. Tests must use isolated temporary SQLite databases and synthetic records. Do not point tests at a developer's live database.
+
+- Pull requests must pass the `CI` workflow. A weekly scheduled workflow checks production dependencies.
+- The pull request target workflow posts `@codex review` on new pull requests. Codex review processing requires the GitHub app and automatic review preference to be enabled in Codex settings.
 
 ## Rules when editing this repository
 
