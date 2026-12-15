@@ -4,7 +4,7 @@ import type { Database } from "better-sqlite3";
 import type { AppConfiguration, LedgerEntryType } from "@dukaandev/shared";
 import { amountToPaise } from "./balance.js";
 import { parseConfig } from "./db.js";
-import { sendAppReminders } from "./reminders.js";
+import { sendAppReminders, sundayKeyInIndia } from "./reminders.js";
 import { buildProposal, isAppConfiguration, repairConfiguration, validateWithRepair } from "./generator.js";
 
 export function createApp(database: Database) {
