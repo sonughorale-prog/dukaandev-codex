@@ -33,3 +33,9 @@ User request: create a PRD, Mermaid architecture diagram, folder structure, data
 
 Stage 2 planning artifacts and GitHub issues are complete. No Build-stage work was started in this addendum.
 
+## Model and capability record
+
+- Model: GPT-6 (Codex session model).
+- Capabilities: PRD and architecture planning, Mermaid/data-model authoring, milestone breakdown, repository guidance, GitHub issue creation and linking.
+- Screenshot/log reference: no screenshots captured. GitHub issue links and artifact paths above are the durable references; the browser sign-in step was completed by the user.
+

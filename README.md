@@ -72,6 +72,10 @@ After installing dependencies, run `pnpm start`. This builds the React app and A
 
 For project rules, repository layout, and editing guidance, see [AGENTS.md](AGENTS.md). Contribution steps are in [CONTRIBUTING.md](CONTRIBUTING.md). Research notes and stage evidence live in [`docs/`](docs/) and [`evidence/`](evidence/).
 
+## Automation
+
+Pull requests run lint, tests, and a production build. New PRs request Codex review, and a weekly workflow audits production dependencies. See [automation details](docs/automation.md).
+
 ## Demo and data limits
 
 This is a hackathon prototype with synthetic records. Share links are unauthed identifiers and are not a production security boundary. Do not store real customer data. GSTIN storage is a demo field, not tax advice or GST compliance. Reminders are mock messages and never contact WhatsApp.
