@@ -27,7 +27,7 @@ A small owner-operated shopkeeper who needs to record customer credit and repaym
 
 ### Goals
 
-- Convert the supplied sample request into a Khata configuration with a Sunday in-app reminder preview.
+- Convert the supplied sample request into a Khata configuration with a mock Sunday WhatsApp reminder.
 - Support Hindi, Marathi, and English text requests and localized UI labels, with user review/correction before creation.
 - Let a shopkeeper add a fake customer, record credit/repayment, and see the correct balance.
 - Keep a stable app route so a configured app can be reopened and shared on the same running deployment.
@@ -59,9 +59,9 @@ A small owner-operated shopkeeper who needs to record customer credit and repaym
 - As a shopkeeper, I can create and reopen an app at a stable share route.
 - As a shopkeeper, I can add a customer and a credit or repayment entry using large, clear controls.
 - As a shopkeeper, I can see the customer's running balance and dated entry history.
-- As a shopkeeper, I can review a Sunday reminder queue/preview without the app sending a message.
+- As a shopkeeper, I can review and trigger a Sunday reminder through a mock WhatsApp sender.
 
-**Acceptance:** App config and fake Khata records persist in SQLite. Balance equals total credit minus total repayments. No external message is sent.
+**Acceptance:** App config and fake Khata records persist in SQLite. Balance equals total credit minus total repayments. Mock reminders are logged locally; no external message is sent.
 
 ### Follow-up customization
 
@@ -93,7 +93,7 @@ A small owner-operated shopkeeper who needs to record customer credit and repaym
 2. Return a structured, versioned app configuration, validate it, and allow manual correction.
 3. Create/read an app configuration by stable ID.
 4. Support Khata customer and ledger actions with positive INR amounts and an auditable dated entry history.
-5. Represent reminder day/channel as an in-app-only preference and show a review queue/preview.
+5. Represent reminder day/channel as a mock WhatsApp preference and show the scheduled queue.
 6. Apply a small allowlisted follow-up patch to an existing app configuration; do not replace its records.
 7. Validate patch results and enforce a maximum of three repair retries.
 8. Offer installable PWA metadata and a responsive shell; clearly communicate any offline limitations.
@@ -115,7 +115,7 @@ A small owner-operated shopkeeper who needs to record customer credit and repaym
 
 ## 9. Assumptions and open decisions
 
-- Sunday reminders are an in-app preview only for the demo; a real delivery channel needs separate product, consent, and provider decisions.
+- Sunday reminders use a mock WhatsApp adapter only; real delivery needs separate product, consent, provider, and credentials decisions.
 - A share URL is available to anyone who has it on the same deployment. Authentication and tenant isolation are not part of fake-data demo scope.
 - “GST bhi add karo” means a simple optional GST field/feature flag, not tax calculation or compliance.
 - Deterministic request matching is deliberately limited; users can correct the result.

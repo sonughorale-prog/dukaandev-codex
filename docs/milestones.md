@@ -14,7 +14,7 @@ Milestones are ordered implementation increments for the solo hackathon. Each is
 Create a runnable monorepo foundation for the DukaanDev demo.
 
 ### Tasks
-- Set up npm workspaces with `apps/web`, `apps/api`, and `packages/shared`.
+- Set up pnpm workspaces with `apps/web`, `apps/api`, and `packages/shared`.
 - Create a React + Vite + TypeScript + Tailwind client and Express + TypeScript API.
 - Add shared request/config schemas and API error shape.
 - Add SQLite initialization and migration runner with foreign keys enabled.
@@ -86,14 +86,14 @@ Create shareable configured apps backed by SQLite and make the Khata example usa
 Demonstrate useful customization while preserving the existing app and its records.
 
 ### Tasks
-- Add in-app reminder preference and Sunday due-list/preview.
+- Add reminder preference, Sunday schedule, and mock WhatsApp adapter (no network send).
 - Add follow-up interpretation for the initial GST field/feature patch.
 - Apply allowlisted minimal config patches to the existing app ID.
 - Revalidate patched config with a maximum of three repair retries.
 - Keep customer and ledger rows unchanged when configuration updates.
 
 ### Acceptance criteria
-- The demo request creates a Sunday reminder preview but sends no external message.
+- Sunday scheduling calls the mock WhatsApp adapter, logs the synthetic send, and makes no external request.
 - “GST bhi add karo” enables the supported GST field/flag on the same app ID.
 - Existing customer/ledger records remain byte-for-byte unchanged by the config patch.
 - Invalid config stops after no more than three retries and reports a useful error.
