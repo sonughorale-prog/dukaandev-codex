@@ -34,5 +34,5 @@
 ## Evidence limitations
 
 - Stage 4 coverage is API/source coverage, not browser UI coverage. The web workspace currently has no UI tests.
-- The scheduled dependency audit and GitHub Actions workflows are committed but need to run on the default branch after PR merge before a hosted workflow result exists.
+- Hosted CI run #2 passed on PR #13 after a timezone-specific test failure was fixed. The scheduled dependency audit will first run after the workflow reaches the default branch (or can be dispatched manually).
 - The shipped artifact is a runnable local production build; no live deployment URL was configured.

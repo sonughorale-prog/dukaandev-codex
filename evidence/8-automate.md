@@ -19,9 +19,9 @@
 - `pnpm test` — passed: API 4 files/8 tests; web package exits cleanly with no UI tests yet.
 - `pnpm build` — passed.
 - Workflow review: CI runs for all PR base branches; Codex mention workflow uses a fixed comment body and no checkout; scheduled audit runs Monday 03:00 UTC.
-- First hosted CI run found a timezone-dependent date calculation that passed in the local India timezone but failed on Ubuntu. `sundayKeyInIndia` now uses UTC calendar arithmetic after extracting the India date; the corrected PR triggers a new CI run.
+- First hosted CI run found a timezone-dependent date calculation that passed in the local India timezone but failed on Ubuntu. `sundayKeyInIndia` now uses UTC calendar arithmetic after extracting the India date; the corrected [hosted CI run #2 passed](https://github.com/sonughorale-prog/dukaandev-codex/actions/runs/49579277669).
 - The scheduled audit was not manually dispatched in this run. GitHub Actions results will appear after the workflow is merged/enabled on the default branch.
-- Codex review requests were posted for open PRs #7–#12. The Codex GitHub app must be connected and review processing enabled in Codex settings for mentions to produce reviews.
+- Codex review requests were posted for open PRs #7–#13. The Codex GitHub app must be connected and review processing enabled in Codex settings for mentions to produce reviews.
 
 ## Mistakes and fixes
 
