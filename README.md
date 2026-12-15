@@ -54,7 +54,7 @@ The generator selects among bounded templates and validates the configuration. R
 | `PORT` | `3001` | Express API port |
 | `DUKAANDEV_DB_PATH` | `.data/dukaandev.sqlite` | SQLite file path |
 
-There are no API keys or third-party credentials in this demo. `.env` is ignored by Git; `.env.example` contains safe local defaults.
+There are no API keys or third-party credentials in this demo. `.env` is ignored by Git; `.env.example` contains safe local defaults. Render injects `PORT`; the Blueprint sets `DUKAANDEV_DB_PATH` for its ephemeral demo database.
 
 ## Development commands
 
@@ -68,7 +68,11 @@ pnpm --filter @dukaandev/api seed
 
 ## Run the production build
 
-After installing dependencies, run `pnpm start`. This builds the React app and API, then serves the PWA and API together at [http://localhost:3001](http://localhost:3001). Set `PORT` or `DUKAANDEV_DB_PATH` in `.env` to change the defaults. This local runnable build is the hackathon release; no hosted production deployment is configured.
+After installing dependencies, run `pnpm start`. This builds the React app and API, then serves the PWA and API together at [http://localhost:3001](http://localhost:3001). Set `PORT` or `DUKAANDEV_DB_PATH` in `.env` to change the defaults.
+
+### Public demo deployment
+
+The repository includes a [Render Blueprint](render.yaml). To create a judge-accessible service, open [Deploy to Render](https://render.com/deploy?repo=https://github.com/sonughorale-prog/dukaandev-codex), connect the public repository, and deploy the `dukaandev-demo` service. Render provides the live URL after the first successful build. The Blueprint uses a free web instance for the prototype. Free instances sleep after 15 minutes without traffic, so the first visit may take time to wake; the local SQLite file is ephemeral and demo entries reset after a restart. Startup seeds only fake demo data. Avoid entering real customer data.
 
 For project rules, repository layout, and editing guidance, see [AGENTS.md](AGENTS.md). Contribution steps are in [CONTRIBUTING.md](CONTRIBUTING.md). Research notes and stage evidence live in [`docs/`](docs/) and [`evidence/`](evidence/).
 
