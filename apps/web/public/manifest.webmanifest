@@ -1,0 +1,10 @@
+{
+  "name": "DukaanDev Khata",
+  "short_name": "Khata",
+  "description": "A simple customer khata for your shop",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#24724e",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -25,6 +25,7 @@ db.exec(`
     app_id TEXT NOT NULL REFERENCES apps(id) ON DELETE CASCADE,
     display_name TEXT NOT NULL CHECK(length(display_name) BETWEEN 1 AND 100),
     phone_e164 TEXT,
+    gst_number TEXT,
     created_at TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS ledger_entries (
@@ -51,6 +52,9 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS ledger_app_customer_time ON ledger_entries(app_id, customer_id, occurred_at);
   CREATE INDEX IF NOT EXISTS reminders_app_sunday ON reminder_logs(app_id, sunday_key);
 `);
+
+const customerColumns = db.prepare("PRAGMA table_info(customers)").all() as Array<{ name: string }>;
+if (!customerColumns.some((column) => column.name === "gst_number")) db.exec("ALTER TABLE customers ADD COLUMN gst_number TEXT");
 
 const labels: Record<Locale, Record<string, string>> = {
   hi: { customer: "ग्राहक", credit: "उधार", repayment: "जमा", balance: "बाकी", addCustomer: "ग्राहक जोड़ें", addEntry: "लेन-देन जोड़ें", reminder: "रविवार रिमाइंडर" },

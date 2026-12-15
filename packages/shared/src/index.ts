@@ -24,6 +24,7 @@ export interface CustomerRecord {
   id: string;
   appId: string;
   displayName: string;
+  gstNumber?: string | null;
   balancePaise: number;
   createdAt: string;
 }
