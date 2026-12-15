@@ -10,7 +10,7 @@
 | 4. Test | Unit/API/E2E tests, 3 bug fixes, coverage reporting | [Stage 4](4-test.md) | [PR #9](https://github.com/sonughorale-prog/dukaandev-codex/pull/9), 82.06% line coverage at Stage 4 |
 | 5. Review | Review of open PRs, security/accessibility/performance checks, validation fixes | [Stage 5](5-review.md) | Reviews on #7–#9; [fix PR #10](https://github.com/sonughorale-prog/dukaandev-codex/pull/10) |
 | 6. Document | README, setup/env, contributing, fake seed data | [Stage 6](6-document.md) | [PR #11](https://github.com/sonughorale-prog/dukaandev-codex/pull/11) |
-| 7. Ship | Single-process runnable production release and smoke check | [Stage 7](7-ship.md) | [PR #12](https://github.com/sonughorale-prog/dukaandev-codex/pull/12), `pnpm start` |
+| 7. Ship | Runnable and hosted production release; Render health/API/UI verified | [Stage 7](7-ship.md) | [PR #12](https://github.com/sonughorale-prog/dukaandev-codex/pull/12), [deployment PR #14](https://github.com/sonughorale-prog/dukaandev-codex/pull/14), [live demo](https://dukaandev-demo.onrender.com/app/demo-khata) |
 | 8. Automate | PR CI, Codex review request, weekly audit, add-template skill | [Stage 8](8-automate.md) | [PR #13](https://github.com/sonughorale-prog/dukaandev-codex/pull/13), `.github/workflows/` |
 
 ## Model, prompts, and artifacts
@@ -34,5 +34,5 @@
 ## Evidence limitations
 
 - Stage 4 coverage is API/source coverage, not browser UI coverage. The web workspace currently has no UI tests.
-- Hosted CI run #2 passed on PR #13 after a timezone-specific test failure was fixed. The scheduled dependency audit will first run after the workflow reaches the default branch (or can be dispatched manually).
-- The shipped artifact is a runnable local production build; no live deployment URL was configured.
+- Hosted CI run #4 passed on deployment PR #14; run #3 passed on PR #13 after a timezone-specific test failure was fixed. The weekly dependency audit is scheduled on the default branch.
+- Live Render demo: [dukaandev-demo.onrender.com](https://dukaandev-demo.onrender.com/app/demo-khata). Render's free instance can spin down after inactivity and its SQLite data is ephemeral; startup re-seeds synthetic records.
