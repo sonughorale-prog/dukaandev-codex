@@ -6,9 +6,9 @@ import { sendMockWhatsApp } from "./mockWhatsAppSender.js";
 export function sundayKeyInIndia(date: Date): string {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
   const values = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-  const localDate = new Date(`${values.year}-${values.month}-${values.day}T00:00:00+05:30`);
-  localDate.setDate(localDate.getDate() - localDate.getDay());
-  return `${localDate.getFullYear()}-${String(localDate.getMonth() + 1).padStart(2, "0")}-${String(localDate.getDate()).padStart(2, "0")}`;
+  const sunday = new Date(Date.UTC(Number(values.year), Number(values.month) - 1, Number(values.day)));
+  sunday.setUTCDate(sunday.getUTCDate() - sunday.getUTCDay());
+  return `${sunday.getUTCFullYear()}-${String(sunday.getUTCMonth() + 1).padStart(2, "0")}-${String(sunday.getUTCDate()).padStart(2, "0")}`;
 }
 
 export function sendAppReminders(database: Database, appId: string, now = new Date()) {
