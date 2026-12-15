@@ -32,25 +32,25 @@ DukaanDev is a hackathon demo that converts a short Hindi, Marathi, or English r
 - Templates are bounded configurations, not arbitrary code generation.
 - A follow-up edit must patch the existing app configuration minimally and preserve existing customer/ledger rows.
 - Configuration validation/self-repair must stop after at most three repair retries. No unbounded loops or autonomous edits to source code.
-- Reminder delivery in the hackathon demo is an in-app preview only. Do not send SMS, WhatsApp, email, or push messages or add provider credentials unless the product scope is explicitly revised.
+- The WhatsApp sender in this demo is a mock adapter: it logs synthetic messages locally and never calls an external service. Do not add provider credentials or a real sender unless the product scope is explicitly revised.
 - Share routes are not authentication. Use only synthetic data; do not imply tenant isolation or production security.
 - Voice is optional progressive enhancement. Ask for microphone access only after user action; text entry must always work.
 - Do not claim offline writes, multi-device synchronization, GST compliance, payment processing, or external reminder delivery unless implemented, tested, and documented.
 
 ## Running and testing
 
-Use Node.js LTS and npm workspaces from the repository root. Once the scaffold is present, expected commands are:
+Use Node.js 22.18+ and pnpm workspaces from the repository root. Expected commands are:
 
 ```bash
-npm install
-npm run dev
-npm run lint
-npm run typecheck
-npm test
-npm run build
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
 ```
 
-The API and web packages may also expose focused test scripts; see their package manifests. Tests must use isolated temporary SQLite databases and synthetic records. Do not point tests at a developer's live database.
+The API and web packages may also expose focused test scripts; see their package manifests. The SQLite adapter and bundler require build scripts; approve only packages listed in `pnpm-workspace.yaml`. Tests must use isolated temporary SQLite databases and synthetic records. Do not point tests at a developer's live database.
 
 ## Rules when editing this repository
 

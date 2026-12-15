@@ -1,0 +1,15 @@
+{
+  "name": "dukaandev",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,blue \"pnpm --filter @dukaandev/api dev\" \"pnpm --filter @dukaandev/web dev\"",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": { "concurrently": "^10.1.0" }
+}

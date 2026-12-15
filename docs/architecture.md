@@ -35,7 +35,7 @@ flowchart TD
 - **API:** Validates API input, applies deterministic template selection/configuration, runs bounded configuration validation/repair, persists app/config and demo Khata entities, and returns share-route data.
 - **Shared contract package:** Versioned request/config/API types and validation schemas, shared by client and server.
 - **SQLite:** Single-instance demo persistence. Foreign keys are enabled. Amounts are integer paise; UI formats INR. Demo records must be synthetic.
-- **Reminder preview:** Derived from the app's reminder preference and outstanding balances. No external provider is called.
+- **Reminder sender:** Sunday scheduling writes an auditable local reminder log and calls a mock WhatsApp adapter. The adapter logs a synthetic message and never contacts an external provider.
 - **Speech:** Progressive enhancement only. Browser transcript is editable and sent as text through the same request path.
 
 ## Main request flows
@@ -101,7 +101,7 @@ erDiagram
 
 ### Table and invariant notes
 
-- `generated_app.config_json` contains versioned template-specific configuration: localized labels, enabled features, reminder `{ enabled, weekday, channel }`, and selected field descriptors. The demo permits `channel = "in_app_preview"` only.
+- `apps.config_json` contains versioned template-specific configuration: localized labels, enabled features, reminder `{ enabled, weekday, channel }`, and selected field descriptors. The demo permits `channel = "mock_whatsapp"` only; the adapter never sends externally.
 - `customer.phone_e164_nullable` is schema-ready but must only contain synthetic values in development/demo. The primary demo should not need a phone number.
 - `ledger_entry.entry_type` is constrained to `credit | repayment`; `amount_paise` is a positive integer. Corrections are represented as an explicit reversal/correcting entry in a later scope, not silent destructive edits.
 - App-owned reads/writes must always scope by `app_id`. The current public share route is not an authentication boundary; deploy only with fake data until auth and tenant isolation are designed.
@@ -132,7 +132,7 @@ erDiagram
   "locale": "hi",
   "features": { "gstField": false, "weeklyReminder": true },
   "labels": { "customer": "ग्राहक", "credit": "उधार", "repayment": "जमा" },
-  "reminder": { "enabled": true, "weekday": 0, "channel": "in_app_preview" },
+  "reminder": { "enabled": true, "weekday": 0, "channel": "mock_whatsapp" },
   "fields": [{ "key": "gstNumber", "enabled": false, "type": "text" }]
 }
 ```
