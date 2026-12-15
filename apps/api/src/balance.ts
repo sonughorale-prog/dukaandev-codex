@@ -11,6 +11,6 @@ export function amountToPaise(value: unknown): number | null {
   return Number(rupees) * 100 + Number(paise.padEnd(2, "0"));
 }
 
-export function balanceOf(entries: LedgerEntryRecord[]): number {
+export function balanceOf(entries: ReadonlyArray<Pick<LedgerEntryRecord, "entryType" | "amountPaise">>): number {
   return calculateBalance(entries);
 }

@@ -66,7 +66,7 @@ const demoConfig: AppConfiguration = {
   features: { gstField: false, weeklyReminder: true },
   reminder: { enabled: true, weekday: 0, channel: "mock_whatsapp" },
   labels: labels.hi,
-  fields: [{ key: "gstNumber", enabled: false, type: "text" }]
+  fields: [{ key: "gstin", enabled: false, type: "text" }]
 };
 const now = new Date().toISOString();
 db.prepare(`INSERT OR IGNORE INTO apps (id,name,template_key,locale,config_json,created_at,updated_at)
