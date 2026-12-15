@@ -72,7 +72,7 @@ After installing dependencies, run `pnpm start`. This builds the React app and A
 
 ### Public demo deployment
 
-The repository includes a [Render Blueprint](render.yaml). To create a judge-accessible service, open [Deploy to Render](https://render.com/deploy?repo=https://github.com/sonughorale-prog/dukaandev-codex), connect the public repository, and deploy the `dukaandev-demo` service. Render provides the live URL after the first successful build. The Blueprint uses a free web instance for the prototype. Free instances sleep after 15 minutes without traffic, so the first visit may take time to wake; the local SQLite file is ephemeral and demo entries reset after a restart. Startup seeds only fake demo data. Avoid entering real customer data.
+Live judge demo: [dukaandev-demo.onrender.com](https://dukaandev-demo.onrender.com/app/demo-khata). The [health endpoint](https://dukaandev-demo.onrender.com/api/health) returns `{"status":"ok"}`. The hosted Khata page has synthetic Asha and Ravi records; select a customer to view the ledger. The repository includes a [Render Blueprint](render.yaml) and [Deploy to Render](https://render.com/deploy?repo=https://github.com/sonughorale-prog/dukaandev-codex) link for recreation. The Blueprint uses a free web instance; Render may spin it down after inactivity, so the first visit can take time to wake. SQLite storage is ephemeral and demo entries reset after a restart. Startup seeds fake data only. Avoid entering real customer data.
 
 For project rules, repository layout, and editing guidance, see [AGENTS.md](AGENTS.md). Contribution steps are in [CONTRIBUTING.md](CONTRIBUTING.md). Research notes and stage evidence live in [`docs/`](docs/) and [`evidence/`](evidence/).
 
