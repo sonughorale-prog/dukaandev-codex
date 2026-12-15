@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes, useParams } from "react-router-dom";
+import { Route, Routes, useParams } from "react-router-dom";
+import { BuilderPage } from "./features/builder/BuilderPage";
 import { KhataPage } from "./features/khata/KhataPage";
 
 function AppRoute() {
@@ -7,5 +8,5 @@ function AppRoute() {
 }
 
 export function App() {
-  return <Routes><Route path="/" element={<Navigate to="/app/demo-khata" replace />} /><Route path="/app/:appId" element={<AppRoute />} /><Route path="*" element={<Navigate to="/app/demo-khata" replace />} /></Routes>;
+  return <Routes><Route path="/" element={<BuilderPage />} /><Route path="/app/:appId" element={<AppRoute />} /><Route path="*" element={<BuilderPage />} /></Routes>;
 }
