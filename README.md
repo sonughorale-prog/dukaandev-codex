@@ -66,6 +66,10 @@ pnpm build
 pnpm --filter @dukaandev/api seed
 ```
 
+## Run the production build
+
+After installing dependencies, run `pnpm start`. This builds the React app and API, then serves the PWA and API together at [http://localhost:3001](http://localhost:3001). Set `PORT` or `DUKAANDEV_DB_PATH` in `.env` to change the defaults. This local runnable build is the hackathon release; no hosted production deployment is configured.
+
 For project rules, repository layout, and editing guidance, see [AGENTS.md](AGENTS.md). Contribution steps are in [CONTRIBUTING.md](CONTRIBUTING.md). Research notes and stage evidence live in [`docs/`](docs/) and [`evidence/`](evidence/).
 
 ## Demo and data limits
