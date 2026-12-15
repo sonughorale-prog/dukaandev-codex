@@ -47,10 +47,12 @@ pnpm dev
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm --filter @dukaandev/api test:coverage
 pnpm build
+pnpm --filter @dukaandev/api seed
 ```
 
-The API and web packages may also expose focused test scripts; see their package manifests. The SQLite adapter and bundler require build scripts; approve only packages listed in `pnpm-workspace.yaml`. Tests must use isolated temporary SQLite databases and synthetic records. Do not point tests at a developer's live database.
+The API test command reports V8 coverage. Web tests may be empty while UI tests are being added. The seed script inserts stable, synthetic demo customers and entries into the local database and is safe to rerun. The SQLite adapter and bundler require build scripts; approve only packages listed in `pnpm-workspace.yaml`. Tests must use isolated temporary SQLite databases and synthetic records. Do not point tests at a developer's live database.
 
 ## Rules when editing this repository
 

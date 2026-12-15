@@ -1,2 +1,73 @@
-# dukaandev-codex
-Voice-to-app builder for Indian shopkeepers. Describe what you need in Hindi, Marathi, or English, and get a tested, deployable khata/inventory/appointments app. Built with OpenAI Codex.
+# DukaanDev
+
+DukaanDev turns a shopkeeper’s Hindi, Marathi, or English request into a configured small shop app. The demo implements a Khata ledger end to end, including customers, credit, payments, balances, and a local mock Sunday reminder. The builder also proposes Appointments and Inventory configurations; their interactive templates are future work.
+
+> Demo GIF placeholder: replace [this placeholder](docs/demo-placeholder.svg) with a short mobile recording after the demo flow is captured.
+
+## Run locally in under 5 minutes
+
+Prerequisites: Node.js 22.18+ and pnpm 11.25+.
+
+```bash
+git clone https://github.com/sonughorale-prog/dukaandev-codex.git
+cd dukaandev-codex
+pnpm install --frozen-lockfile
+```
+
+Copy `.env.example` to `.env` if you want to change the defaults. Start the API and web app in a terminal:
+
+```bash
+pnpm dev
+```
+
+Open [http://localhost:5173](http://localhost:5173). To load synthetic demo ledger records, stop the app and run `pnpm --filter @dukaandev/api seed`, then start `pnpm dev` again. The API creates its SQLite database in `.data/` by default.
+
+## Try the demo
+
+1. Describe an app, for example: “Mujhe ek app chahiye jisme udhaar likh sakun aur har Sunday customer ko reminder jaye.”
+2. Review the Khata proposal, language, GSTIN, and weekly reminder options.
+3. Create the app, add a customer, record credit and a payment, and view the running balance.
+4. Use the “mock reminders” action to record a local demo message. No WhatsApp message is sent.
+5. Say “GST bhi add karo” in the app’s follow-up field to enable GSTIN while preserving the ledger.
+
+Voice input uses the browser Web Speech API when available. Text entry always works. Speech recognition support and language quality depend on the browser/device.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Shopkeeper -->|Hindi / Marathi / English text or voice| Web[React + Vite PWA]
+  Web -->|request and edits| API[Express API]
+  API --> Generator[Bounded template generator]
+  Generator --> Khata[Khata configuration]
+  API --> SQLite[(SQLite ledger and app config)]
+  Scheduler[Sunday job, Asia/Kolkata] --> API
+  API --> Mock[Local mock WhatsApp sender]
+```
+
+The generator selects among bounded templates and validates the configuration. Repair is limited to three attempts. The Khata template is the only fully interactive template in this demo. SQLite stores integer paise. Reminder delivery is local-only. The PWA caches a small navigation shell; it does not support offline writes. See [the architecture and data model](docs/architecture.md) and [the product requirements](docs/PRD.md).
+
+## Environment variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `3001` | Express API port |
+| `DUKAANDEV_DB_PATH` | `.data/dukaandev.sqlite` | SQLite file path |
+
+There are no API keys or third-party credentials in this demo. `.env` is ignored by Git; `.env.example` contains safe local defaults.
+
+## Development commands
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm --filter @dukaandev/api test:coverage
+pnpm build
+pnpm --filter @dukaandev/api seed
+```
+
+For project rules, repository layout, and editing guidance, see [AGENTS.md](AGENTS.md). Contribution steps are in [CONTRIBUTING.md](CONTRIBUTING.md). Research notes and stage evidence live in [`docs/`](docs/) and [`evidence/`](evidence/).
+
+## Demo and data limits
+
+This is a hackathon prototype with synthetic records. Share links are unauthed identifiers and are not a production security boundary. Do not store real customer data. GSTIN storage is a demo field, not tax advice or GST compliance. Reminders are mock messages and never contact WhatsApp.
